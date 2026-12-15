@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: the-home-co-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: thehomeco
+      POSTGRES_PASSWORD: thehomeco
+      POSTGRES_DB: thehomeco
+    ports:
+      - "5432:5432"
+    volumes:
+      - the-home-co-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thehomeco -d thehomeco"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  the-home-co-db:
