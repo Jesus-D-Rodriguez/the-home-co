@@ -294,7 +294,7 @@ This repository includes a [`render.yaml`](render.yaml) Blueprint. One Node web 
 
 3. **Create the Render Blueprint.** In Render: **New → Blueprint → connect the GitHub repo → Apply**. Render reads `render.yaml`, generates the two JWT secrets, and prompts for the one unset variable: paste the Neon connection string as **`DATABASE_URL`**.
 
-4. **Wait for the first deploy.** Build runs `npm ci && npm run build`, then `npm start`. On boot the API applies `schema.sql`, and because `AUTO_SEED=true` it inserts the six catalog products and the two demo accounts. `GET /api/health` should report `engine: postgres`.
+4. **Wait for the first deploy.** Build runs `npm ci --include=dev && npm run build`, then `npm start`. On boot the API applies `schema.sql`, and because `AUTO_SEED=true` it inserts the six catalog products and the two demo accounts. `GET /api/health` should report `engine: postgres`.
 
 5. **Open the service URL** (`https://<service-name>.onrender.com`). Optionally set `CLIENT_ORIGIN` to that URL in *Environment* and redeploy — same-origin API calls already work, so this only documents the origin.
 

@@ -33,7 +33,8 @@ export const env = {
     .map((origin) => origin.trim())
     .filter(Boolean),
 
-  databaseUrl: process.env.DATABASE_URL?.trim() || null,
+  // Tests always run against in-memory PGlite so they never touch a real database.
+  databaseUrl: isTest ? null : (process.env.DATABASE_URL?.trim() || null),
   databaseSsl: bool(process.env.DATABASE_SSL, isProduction),
   pgliteDataDir:
     process.env.PGLITE_DATA_DIR?.trim() ||
